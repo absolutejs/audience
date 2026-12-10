@@ -1,5 +1,5 @@
 import { defineManifest, toolFactory } from "@absolutejs/manifest";
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import { affinityOverlap, profileAffinity } from "./affinity";
 import type { AudienceContext } from "./ai";
 import { inferPsychographics } from "./psychographics";
