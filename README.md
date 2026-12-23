@@ -60,3 +60,25 @@ strings yourself and call `cosineSimilarity` directly.
 BSL 1.1 → Apache 2.0 on the Change Date (see `LICENSE`). Build your own apps and
 SaaS on top of it; you may not offer it as a competing hosted
 audience-intelligence service.
+
+## Health
+
+`@absolutejs/audience/health` gives `@absolutejs/health` one check,
+`audience_providers`, judged per provider method (`audiense:getAudience`).
+
+```ts
+import { createHealthChecker } from "@absolutejs/health";
+import { createAudienceHealthChecks } from "@absolutejs/audience/health";
+
+const checker = createHealthChecker({ checks: createAudienceHealthChecks() });
+```
+
+`@absolutejs/audience-audiense` records every call already. For your own
+source, return `watchAudienceSource(source)`; other properties are kept and
+wrapping twice records once. Refused credentials (401) or access (403) fail at
+once; rate limits, timeouts, unreachable or failing providers and unreadable
+answers fail after repeated failures. A provider error says its kind through
+its `status`. The check keeps provider and method names and outcome kinds
+only: never an audience, handle or key.
+
+`@absolutejs/health` 0.6 or 0.7 is an optional peer, used for types only.

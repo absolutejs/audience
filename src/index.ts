@@ -29,3 +29,4 @@ export {
   type AudienceSource,
   type DemographicBucket,
 } from "./source";
+export { watchAudienceSource } from "./healthLog";
