@@ -9,7 +9,8 @@
   "devDependencies": {
     "@absolutejs/changelog": "^0.9.1",
     "@types/bun": "latest",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "@absolutejs/health": "0.7.0"
   },
   "files": [
     "CHANGELOG.md",
@@ -29,7 +30,7 @@
     "url": "https://github.com/absolutejs/audience.git"
   },
   "scripts": {
-    "build": "rm -rf dist && bun build src/index.ts src/manifest.ts --outdir dist --root ./src --target=bun --external zod && tsc --emitDeclarationOnly --project tsconfig.json && absolute-manifest emit",
+    "build": "rm -rf dist && bun build src/index.ts src/health.ts src/manifest.ts --outdir dist --root ./src --target=bun --external zod --external @absolutejs/health && tsc --emitDeclarationOnly --project tsconfig.json && absolute-manifest emit",
     "release": "bun run build && bun publish",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
@@ -38,7 +39,7 @@
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "absolutejs": {
     "manifestContract": 2
   },
@@ -53,6 +54,19 @@
       "import": "./dist/manifest.js",
       "default": "./dist/manifest.js"
     },
-    "./manifest.json": "./dist/manifest.json"
+    "./manifest.json": "./dist/manifest.json",
+    "./health": {
+      "types": "./dist/health.d.ts",
+      "import": "./dist/health.js",
+      "default": "./dist/health.js"
+    }
+  },
+  "peerDependencies": {
+    "@absolutejs/health": ">=0.6.0 <0.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@absolutejs/health": {
+      "optional": true
+    }
   }
 }
